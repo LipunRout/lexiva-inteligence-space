@@ -460,7 +460,7 @@
 
 'use client';
 
-import React, { FormEvent, useEffect, useId, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 
 const ACCENTS = ['one intelligent space.', 'every perspective.', 'clear attribution.'];
@@ -567,13 +567,13 @@ const CHARS: Char[] = [
     body: YETI,
   },
   {
-    id: 'bird', x: 420, y: 252, s: 1.5, flip: 1, name: 'Pip', says: 'No provider yet, but soon.',
+    id: 'bird', x: 420, y: 252, s: 1.5, flip: 1, name: 'Pip', says: 'Explore the live model directory.',
     box: { l: -34, r: 30, t: -62, b: 2 }, idle: 'dch-peck',
     eyes: [{ x: 3, y: -30, r: 4.6, pupil: 2.3, max: 2 }, { x: 12, y: -31, r: 4.6, pupil: 2.3, max: 2 }],
     body: BIRD,
   },
   {
-    id: 'cat', x: 548, y: 430, s: 1.3, flip: -1, name: 'Patch', says: 'Try the chat preview.',
+    id: 'cat', x: 548, y: 430, s: 1.3, flip: -1, name: 'Patch', says: 'Open the chat workspace.',
     box: { l: -30, r: 52, t: -110, b: 4 },
     eyes: [{ x: 10, y: -76, r: 6, pupil: 2.8, max: 2.6 }],
     body: CAT,
@@ -599,8 +599,6 @@ const DoodleShape = ({ k }: { k: string }) => {
 
 export function Hero() {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const [email, setEmail] = useState('');
-  const [notice, setNotice] = useState<string | null>(null);
   const [wordIx, setWordIx] = useState(0);
   const [reduced, setReduced] = useState(false);
   const [talking, setTalking] = useState(-1);
@@ -623,11 +621,6 @@ export function Hero() {
   }, [reduced]);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setNotice(`Thanks! This prototype does not submit ${email} yet.`);
-  }
 
   // Eyes follow the pointer
   function onPointerMove(e: React.PointerEvent) {
@@ -725,30 +718,11 @@ export function Hero() {
             </div>
 
             <div id="signup" className="dch-rise mt-6 max-w-[480px]" style={{ ['--d' as string]: '320ms' }}>
-              <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
-                <label className="sr-only" htmlFor="work-email">Your email</label>
-                <input
-                  id="work-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  placeholder="Your email"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  className="dch-input h-11 min-w-0 flex-1 px-4 text-[15px] text-[#f4f1ea] placeholder:text-[#f4f1ea]/40"
-                />
-                <button type="submit" className="dch-btn is-outline !h-11 shrink-0 !px-5 !text-[14px]">
-                  Get product updates
-                </button>
-              </form>
-              {notice && (
-                <div role="status" className="dch-note mt-3 px-4 py-3 text-[14px] text-[#f4f1ea]/85">
-                  {notice}
-                </div>
-              )}
+              <Link href="/login?next=/chat" className="dch-btn is-outline">
+                Sign in to Lexiva
+              </Link>
               <p className="mt-2 text-[12px] text-[#f4f1ea]/50">
-                AI provider connections are not configured in this prototype yet.
+                Sign in to open account-backed conversations. Model availability depends on server configuration.
               </p>
             </div>
 
@@ -764,7 +738,7 @@ export function Hero() {
                   </span>
                 ))}
               </span>
-              <span>Designed for many providers · none connected yet</span>
+              <span>Server-configured providers · live model directory</span>
             </div>
           </div>
         </div>

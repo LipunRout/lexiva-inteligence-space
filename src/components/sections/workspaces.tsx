@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { useModels } from '@/components/chat/use-models';
 
 const previews = [
   {
@@ -10,10 +11,10 @@ const previews = [
     eyebrow: 'Chat workspace',
     title: 'A clear place to begin.',
     description:
-      'The chat page is a local preview. Messages stay in this browser session and are not sent to an AI service.',
-    status: 'No model connected',
+      'Use a server-configured model to send prompts, stream responses, and continue account-backed conversations.',
+    status: 'Provider-backed',
     href: '/chat',
-    linkLabel: 'Open chat preview',
+    linkLabel: 'Open chat',
   },
   {
     id: 'models',
@@ -21,8 +22,8 @@ const previews = [
     eyebrow: 'Provider connections',
     title: 'See what is really available.',
     description:
-      'There are no provider adapters or credentials configured in this project, so no models are listed as connected.',
-    status: 'Setup required',
+      'The model directory is populated from the providers and credentials configured on the server.',
+    status: 'Server-configured',
     href: '/models',
     linkLabel: 'View connection status',
   },
@@ -32,17 +33,29 @@ const previews = [
     eyebrow: 'Conversation history',
     title: 'Designed to continue the thread.',
     description:
-      'Conversation history is not persisted in the current prototype. This view explains the intended workspace direction.',
-    status: 'Not persisted',
+      'Signed-in conversations are stored with your account and can be reopened from the Chat sidebar.',
+    status: 'Account-backed',
     href: '/history',
-    linkLabel: 'View history preview',
+    linkLabel: 'View history',
   },
 ];
 
 export function Workspaces() {
   const [activeId, setActiveId] = useState(previews[0].id);
+  const { models, loading } = useModels();
   const activePreview =
     previews.find((preview) => preview.id === activeId) ?? previews[0];
+  const providerCount = new Set(models.map((model) => model.provider)).size;
+  const liveStatus =
+    activePreview.id === 'conversation'
+      ? loading
+        ? 'Checking configured models'
+        : `${models.length} models available`
+      : activePreview.id === 'models'
+        ? loading
+          ? 'Checking providers'
+          : `${providerCount} providers configured`
+        : activePreview.status;
 
   return (
     <section
@@ -58,13 +71,13 @@ export function Workspaces() {
             Designed around the conversation.
           </h2>
           <p className="mx-auto mt-4 max-w-[540px] text-[15px] leading-7 text-white/55">
-            Explore the current product previews and see what is—and is not—connected today.
+            Explore the live chat, model, and conversation workspace.
           </p>
         </div>
 
         <div
           role="tablist"
-          aria-label="Workspace previews"
+          aria-label="Workspace views"
           className="mb-5 flex flex-wrap justify-center gap-2"
         >
           {previews.map((preview) => {
@@ -137,7 +150,7 @@ export function Workspaces() {
             <div className="flex flex-col justify-center border-b border-white/[0.08] px-6 py-8 sm:px-10 lg:border-b-0 lg:border-r">
               <span className="mb-5 inline-flex w-fit items-center gap-2 rounded-full border border-amber-200/15 bg-amber-200/[0.06] px-3 py-1.5 text-[11px] font-medium text-amber-100/80">
                 <span className="h-1.5 w-1.5 rounded-full bg-amber-200" />
-                {activePreview.status}
+                {liveStatus}
               </span>
               <h3 className="max-w-[400px] text-[28px] font-medium leading-[1.1] tracking-[-0.04em] text-white sm:text-[34px]">
                 {activePreview.title}
@@ -159,14 +172,14 @@ export function Workspaces() {
                 <div className="mb-8 flex items-center justify-between gap-3">
                   <div>
                     <p className="text-[12px] font-medium text-white/85">
-                      {activePreview.label} preview
+                      {activePreview.label} workspace
                     </p>
                     <p className="mt-1 text-[10px] text-white/40">
-                      Prototype · not connected
+                      Live application status
                     </p>
                   </div>
                   <span className="rounded-full border border-white/[0.1] px-2.5 py-1 text-[10px] text-white/50">
-                    Preview
+                    Live
                   </span>
                 </div>
                 <div className="flex min-h-[116px] flex-col items-center justify-center rounded-2xl border border-dashed border-white/[0.14] px-5 text-center">
@@ -181,10 +194,10 @@ export function Workspaces() {
                         : '↺'}
                   </span>
                   <p className="text-[12px] font-medium text-white/80">
-                    {activePreview.status}
+                    {liveStatus}
                   </p>
                   <p className="mt-1 max-w-[260px] text-[10px] leading-5 text-white/40">
-                    This visual is a product preview, not a live workspace.
+                    Status reflects the application and server configuration.
                   </p>
                 </div>
                 <div
@@ -192,7 +205,7 @@ export function Workspaces() {
                   className="mt-4 flex h-10 items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.02] px-3"
                 >
                   <span className="text-[10px] text-white/30">
-                    No provider connected
+                    {loading ? 'Checking availability' : `${models.length} models available`}
                   </span>
                   <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-white/[0.08] text-[11px] text-white/40">
                     ↑

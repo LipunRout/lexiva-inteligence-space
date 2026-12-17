@@ -3,7 +3,7 @@ import { ChatLayout } from '@/components/chat/chat-layout';
 
 export const metadata: Metadata = {
   title: 'Chat · Lexiva Intelligence Space',
-  description: 'A multi-model chat workspace prototype. No AI provider is connected yet.',
+  description: 'Chat with configured AI providers in the Lexiva workspace.',
 };
 
 export default function ChatPage() {

@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 
 const ROWS = [
-  { title: 'Try the chat preview', sub: 'See the conversation space (local only)', href: '/chat' },
+  { title: 'Start a conversation', sub: 'Use configured AI providers', href: '/chat' },
   { title: 'Check model setup', sub: 'How providers will be connected securely', href: '/models' },
   { title: 'Compare model responses', sub: 'Run one prompt across configured models', href: '/compare' },
 ];

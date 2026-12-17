@@ -148,9 +148,9 @@ const CREW: CrewMember[] = [
   { kind: 'yeti', letter: 0, seat: 'front', offset: -0.32, name: 'Bruno', says: 'Ask me about models!' },
   { kind: 'bird', letter: 1, seat: 'top', offset: 0.02, name: 'Pip', says: 'Model availability varies by setup.' },
   { kind: 'mushroom', letter: 2, seat: 'front', offset: 0.12, name: 'Morel', says: 'Compare answers side by side.' },
-  { kind: 'ghost', letter: 3, seat: 'behind', offset: 0, name: 'Boo', says: 'Your chats stay in this browser.' },
-  { kind: 'kid', letter: 4, seat: 'top', offset: -0.05, name: 'Juno', says: 'Up here! Best view of the prototype.' },
-  { kind: 'cat', letter: 5, seat: 'front', offset: 0.35, flip: true, name: 'Patch', says: 'Try the chat preview.' },
+  { kind: 'ghost', letter: 3, seat: 'behind', offset: 0, name: 'Boo', says: 'Saved chats stay with your account.' },
+  { kind: 'kid', letter: 4, seat: 'top', offset: -0.05, name: 'Juno', says: 'Choose a configured model.' },
+  { kind: 'cat', letter: 5, seat: 'front', offset: 0.35, flip: true, name: 'Patch', says: 'Open the live chat workspace.' },
 ];
 
 const DOODLES: DoodleKind[] = ['star', 'sparkle', 'heart', 'bolt', 'spiral', 'plane', 'flame', 'sparkle'];

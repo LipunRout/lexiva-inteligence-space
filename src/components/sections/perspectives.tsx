@@ -289,7 +289,7 @@ export function Perspectives() {
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <Link href="/chat" className="pp-btn">
-            Open chat preview
+            Open chat
             <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" aria-hidden="true">
               <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

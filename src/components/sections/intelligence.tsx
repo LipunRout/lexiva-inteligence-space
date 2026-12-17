@@ -188,19 +188,19 @@ export function Intelligence() {
                 <span className="absolute inline-flex h-full w-full rounded-full bg-indigo-300/60 motion-safe:animate-ping" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-indigo-300" />
               </span>
-              Planned integrations
+              Provider integrations
             </p>
             <h2 className="mt-2 text-[20px] font-medium leading-[1.2] tracking-[-0.03em] text-white">
-              Designed for many model providers
+              Built for multiple model providers
             </h2>
             <p className="mt-1 text-[12px] leading-[1.5] text-white/45">
-              No provider is connected in this prototype yet.
+              Available models depend on server-side provider configuration.
             </p>
           </div>
           <div
             className="pv-viewport relative min-w-0 flex-1 space-y-3 overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]"
             role="group"
-            aria-label="Planned model providers"
+            aria-label="Supported model providers"
           >
             <MarqueeRow items={ROW_A} direction="l" />
             <MarqueeRow items={ROW_B} direction="r" />
@@ -232,7 +232,7 @@ export function Intelligence() {
                 className="absolute inset-0 opacity-60 [background-size:22px_22px] [background-image:radial-gradient(rgba(255,255,255,0.12)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,#000_40%,transparent_85%)]"
               />
               <span className="relative z-10 inline-flex rounded-full border border-white/[0.12] bg-white/[0.05] px-3 py-1 text-[11px] font-medium uppercase tracking-[0.12em] text-white/60">
-                Concept preview
+                Live workspace preview
               </span>
               <div className="relative z-10 mx-auto mt-2 max-w-[420px] sm:hidden">
                 <Graph vertical />
